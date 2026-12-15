@@ -1,0 +1,9 @@
+ultralytics
+roboflow
+streamlit
+opencv-python-headless
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
