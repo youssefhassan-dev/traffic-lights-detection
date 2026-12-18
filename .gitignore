@@ -1,7 +1,9 @@
 .venv/
 venv/
 __pycache__/
+.vscode/
 *.pyc
 .ipynb_checkpoints/
 .env
 .DS_Store
+traffic-lights-detection-1/
