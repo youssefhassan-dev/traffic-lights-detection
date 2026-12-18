@@ -1,5 +1,6 @@
 roboflow
 matplotlib
-python-cv2
+opencv-python
 ultralytics
 torch
+python-dotenv
