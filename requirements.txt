@@ -1,0 +1,5 @@
+roboflow
+matplotlib
+python-cv2
+ultralytics
+torch
