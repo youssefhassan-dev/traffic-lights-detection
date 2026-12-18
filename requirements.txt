@@ -1,10 +1,8 @@
-roboflow
-matplotlib
-opencv-python
 ultralytics
 torch
-python-dotenv
-tempfile
+opencv-python
+pillow
 streamlit
-PIL
-io
+python-dotenv
+roboflow
+matplotlib

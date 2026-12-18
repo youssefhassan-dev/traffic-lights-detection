@@ -1,3 +1,4 @@
+from pathlib import Path
 import tempfile
 import cv2
 import streamlit as st
@@ -32,7 +33,8 @@ with st.sidebar:
         help="Higher values speed up CPU video inference.",
     )
 
-model = load_model("/home/joo/Documents/traffic-lights-detection/weights/best.pt")
+MODEL_PATH = Path(__file__).parent / "weights" / "best.pt"
+model = load_model(str(MODEL_PATH))
 
 
 if mode == "Image":
