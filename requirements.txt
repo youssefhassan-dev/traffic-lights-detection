@@ -4,3 +4,7 @@ opencv-python
 ultralytics
 torch
 python-dotenv
+tempfile
+streamlit
+PIL
+io
