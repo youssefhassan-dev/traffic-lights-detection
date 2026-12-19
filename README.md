@@ -3,7 +3,7 @@
 Detects traffic lights in images and video and classifies them as red, yellow or green.
 Fine-tuned YOLO11n (Ultralytics), served through a Streamlit app.
 
-[**Live demo →**](https://your-app.streamlit.app)
+[**Live demo →**](https://traffic-lights-detection.streamlit.app/)
 
 
 Test set (410 images, 533 instances): mAP50 0.934 · mAP50-95 0.685 · precision 0.939 · recall 0.881
