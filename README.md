@@ -34,6 +34,8 @@ Yellow is the weakest class (recall 0.77) because it is the rarest, 56 of 533 te
 Next step: more yellow samples and class weighting.
 
 ## Run it
+
+bash
 git clone https://github.com/youssefhassan-dev/traffic-lights-detection
 cd traffic-lights-detection
 python -m venv .venv && source .venv/bin/activate
