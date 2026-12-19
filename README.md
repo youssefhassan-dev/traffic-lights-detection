@@ -20,16 +20,20 @@ Fine-tuned YOLO11n (Ultralytics), served through a Streamlit app.
 - Adjustable confidence and IoU thresholds, frame stride for video
 - Annotated output, per-detection table, downloadable result
 
-## Model & data
-- Base: `yolo11n.pt` (2.6M params), fine-tuned 50 epochs at 512px, batch 16, on an RTX 2070 SUPER (~12 min)
-- Dataset: 4,499 labeled images (3,680 train / 409 val / 410 test), exported from Roboflow in YOLOv8 format
-- Metrics above are on the held-out test split, not the validation split
+## Dataset
+[Traffic Lights Detection](https://universe.roboflow.com/youssef-hassan-ykbro/traffic-lights-detection-hglkk) on Roboflow Universe, exported in YOLOv8 format.
+Version 1 contains 4,499 images: 3,680 train / 409 valid / 410 test, all 512x512, with three classes: red, yellow and green.
+
+## Model
+- Base: `yolo11n.pt` (2.6M parameters), fine-tuned for 50 epochs at 512px, batch 16, on an RTX 2070 SUPER (~12 min)
+- Metrics are reported on the held-out test split, not on the validation split
+- Exported weights are included at `weights/best.pt` (5.5 MB)
 
 ## Results
 ![training](assets/results.png)
 ![confusion matrix](assets/confusion_matrix.png)
 
-Yellow is the weakest class (recall 0.77) because it is the rarest, 56 of 533 test instances.
+Yellow is the weakest class (recall 0.77) because it is the rarest: 56 of the 533 test instances are yellow.
 Next step: more yellow samples and class weighting.
 
 ## Run it
@@ -45,7 +49,11 @@ streamlit run app.py
 Weights are included at `weights/best.pt`, so no training is needed to run the app.
 
 ## Notebook
-`notebook.ipynb` covers data download, EDA, fine-tuning and evaluation.
+`notebook.ipynb` covers data loading, EDA, preprocessing, fine-tuning, evaluation and model export.
+
+## Contributions
+Solo project. All work was done by Youssef Hassan:
+dataset preparation, exploratory data analysis, model fine-tuning, evaluation, Streamlit application, and deployment.
 
 ## Stack
 Python · PyTorch · Ultralytics YOLO11 · OpenCV · Streamlit
