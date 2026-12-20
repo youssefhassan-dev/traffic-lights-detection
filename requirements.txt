@@ -3,6 +3,7 @@ torch
 opencv-python
 pillow
 streamlit
+streamlit_webrtc
 python-dotenv
 roboflow
 matplotlib
