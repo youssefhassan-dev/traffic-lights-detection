@@ -2,6 +2,7 @@ from pathlib import Path
 import tempfile
 import cv2
 import streamlit as st
+from streamlit_webrtc import VideoProcessorBase, webrtc_streamer
 from PIL import Image
 from ultralytics import YOLO
 from io import BytesIO  
@@ -22,7 +23,7 @@ st.caption("Built with YOLO and Streamlit")
 
 
 with st.sidebar:
-    mode = st.radio("Input source", ["Image", "Video"])
+    mode = st.radio("Input source", ["Image", "Video", "Live Webcam"])
     conf_threshold = st.slider("Confidence threshold", 0.05, 0.95, 0.50, 0.05)
     iou_threshold = st.slider("IoU threshold", 0.1, 0.9, 0.50, 0.05)
     frame_stride = st.number_input(
@@ -35,7 +36,6 @@ with st.sidebar:
 
 MODEL_PATH = Path(__file__).parent / "weights" / "best.pt"
 model = load_model(str(MODEL_PATH))
-
 
 if mode == "Image":
     uploaded = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png", "webp"])
@@ -76,7 +76,7 @@ if mode == "Image":
             ]
             st.dataframe(rows, use_container_width=True)
 
-else:
+elif mode == "Video":
     uploaded = st.file_uploader("Upload a video", type=["mp4", "mov", "avi", "mkv"])
     if uploaded is not None:
         suffix = "." + uploaded.name.split(".")[-1].lower()
@@ -143,3 +143,29 @@ else:
             file_name="detected_video.mp4",
             mime="video/mp4",
         )
+else:
+    class YOLOProcessor(VideoProcessorBase):
+        def __init__(self) -> None:
+            self.conf = conf_threshold
+            self.iou = iou_threshold
+
+        def recv(self, frame: av.VideoFrame) -> av.VideoFrame:
+            img = frame.to_ndarray(format="bgr24")
+            res = model.predict(
+                source=img,
+                conf=self.conf,
+                iou=self.iou,
+                verbose=False,
+            )[0]
+            annotated = res.plot()
+            return av.VideoFrame.from_ndarray(annotated, format="bgr24")
+
+    ctx = webrtc_streamer(
+        key="yolo-live",
+        video_processor_factory=YOLOProcessor,
+        media_stream_constraints={"video": True, "audio": False},
+        async_processing=True,
+    )
+    if ctx.video_processor:
+        ctx.video_processor.conf = conf_threshold
+        ctx.video_processor.iou = iou_threshold
